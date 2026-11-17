@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ant Wallet Dash
 
-## Getting Started
+A crypto wallet dashboard that also teaches how a blockchain transaction works. All data is simulated. The app does not connect to a real wallet or network.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Portfolio overview:** Total balance in USD, 24-hour change and a list of assets (BTC, ETH, SOL, AVAX, LINK).
+- **Send form:** Select a token, enter a recipient and an amount. The form validates the address and the balance, including the gas fee.
+- **Transaction visualizer:** Each send shows the transaction steps one by one: signing, mempool, gas, mining and confirmation. Each step has a short explanation in Turkish.
+- **Transaction history:** Shows sent, received and contract transactions with status, block number and gas fee.
+- **Learning modal:** Explains the basic wallet and blockchain concepts.
+- **Persistent demo state:** Balances and transactions stay in `localStorage`, so the demo keeps its state after a reload.
+- **Dark and light theme** and toast notifications.
+
+## Tech stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4
+- Mock API service with simulated network delay (`src/services/mockApi.ts`)
+
+## Project structure
+
+```
+app/                Main dashboard page and layout
+src/components/     BalanceCard, AssetList, SendForm, TransactionHistory,
+                    BlockchainVisualizer, EducationalModal, Toast
+src/services/       Mock wallet API (localStorage + simulated delay)
+src/types/          Wallet, asset and transaction types
+src/utils/          Number and currency formatting
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Note
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a front-end demo. Do not use it to store or send real funds.
